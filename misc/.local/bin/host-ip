@@ -1,0 +1,14 @@
+#!/bin/sh
+# prints the IP a host published with publish-ip.sh (<name>.txt in the secret gist), or the last one seen here
+# when GitHub cannot be reached. For SSH: ProxyCommand nc $(host-ip %n) %p
+name=${1:?usage: host-ip <name>}
+gist=$(cat "$HOME/.config/publish-ip.gist") || { echo "host-ip: missing ~/.config/publish-ip.gist" >&2; exit 1; }
+cache=$HOME/.cache/host-ip/$name
+ip=$(GH_TOKEN=$(gh auth token --user joaquinrivero 2>/dev/null) perl -e 'alarm 8; exec @ARGV' \
+  gh api "gists/$gist" --jq ".files[\"$name.txt\"].content // empty" 2>/dev/null | awk 'NR==1{print $1}')
+case $ip in
+  [0-9]*.[0-9]*.[0-9]*.[0-9]*) mkdir -p "${cache%/*}" && echo "$ip" > "$cache" ;;
+  *) ip=$(cat "$cache" 2>/dev/null) ;;
+esac
+[ -n "$ip" ] || { echo "host-ip: no IP known for $name" >&2; exit 1; }
+echo "$ip"
