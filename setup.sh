@@ -6,7 +6,7 @@ DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OS="$(uname -s)"
 
 # Cross-platform: always stow (config is ready when app is installed)
-CORE_PACKAGES=(zsh git gh misc zed pi herdr)
+CORE_PACKAGES=(zsh git gh misc zed pi herdr ghostty)
 
 # macOS-only apps
 MAC_PACKAGES=()  # mini-specific: skipping aerospace/warp/cursor/spicetify
@@ -48,6 +48,7 @@ CONFLICTING_FILES=(
     "$HOME/.config/git/ignore"
     "$HOME/.config/gh/config.yml"
     "$HOME/.config/zed/settings.json"
+    "$HOME/.config/ghostty/config.ghostty"
     "$HOME/.pi/agent/settings.json"
     "$HOME/.pi/agent/APPEND_SYSTEM.md"
     "$HOME/.pi/agent/prompts/review-pr.md"
