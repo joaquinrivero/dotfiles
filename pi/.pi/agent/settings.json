@@ -1,7 +1,7 @@
 {
   "lastChangelogVersion": "999.0.0",
-  "defaultProvider": "adobe",
-  "defaultModel": "claude-opus-5-5",
+  "defaultProvider": "github-copilot",
+  "defaultModel": "claude-opus-5.5",
   "packages": [
     "git:github.com/joaquinrivero/slicc-adobe",
     "git:github.com/joaquinrivero/aem",
@@ -27,11 +27,9 @@
     "adobe/presto",
     "github-copilot/claude-opus-5.5",
     "github-copilot/claude-sonnet-5",
-    "github-copilot/claude-opus-4.8",
     "github-copilot/claude-haiku-4.5",
     "github-copilot/gpt-6-luna",
     "github-copilot/gpt-6-sol",
-    "github-copilot/gemini-3.7-flash",
     "github-copilot/grok-4.7",
     "github-copilot/kimi-k3",
     "github-copilot/claude-sonnet-5.5",
