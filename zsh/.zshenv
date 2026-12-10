@@ -19,3 +19,9 @@ pi() {
     set +a
     exec command pi "$@" )
 }
+
+# Adobe sites (Akamai) reject agent-browser's default HeadlessChrome UA; send plain Chrome
+# with the newest installed major, so `agent-browser install` never leaves it stale.
+_ab=("$HOME"/.agent-browser/browsers/chrome-*(Nn[-1]))
+[ -n "$_ab" ] && export AGENT_BROWSER_USER_AGENT="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${${${_ab:t}#chrome-}%%.*}.0.0.0 Safari/537.36"
+unset _ab
