@@ -6,7 +6,7 @@ DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OS="$(uname -s)"
 
 # Cross-platform: always stow (config is ready when app is installed)
-CORE_PACKAGES=(zsh git gh misc zed pi herdr ghostty agent-browser)
+CORE_PACKAGES=(zsh git gh misc zed pi herdr ghostty)
 
 # macOS-only apps
 MAC_PACKAGES=()  # mini-specific: skipping aerospace/warp/cursor/spicetify
@@ -54,7 +54,6 @@ CONFLICTING_FILES=(
     "$HOME/.pi/agent/prompts/review-pr.md"
     "$HOME/.pi/agent/themes/catppuccin-mocha.json"
     "$HOME/.config/herdr/config.toml"
-    "$HOME/.agent-browser/config.json"
 )
 
 if [[ "$OS" == "Darwin" ]]; then
