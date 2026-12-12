@@ -7,7 +7,7 @@ macOS dotfiles managed with GNU Stow. Named packages mirror paths under `~`. `ma
 ## Packages
 
 Enabled: zsh, git, gh, misc, zed, pi, herdr.
-Optional macOS apps: aerospace, warp, cursor, spicetify.
+Optional macOS apps: aerospace, cursor, spicetify.
 
 ## First-time setup
 

@@ -36,6 +36,5 @@ pi/.pi/agent/sessions/
 pi/.pi/agent/crashes.json
 
 # App-rewritten runtime state (templates are the tracked source)
-warp/.warp/settings.toml
 zed/.config/zed/prompts/
 pi/.pi/agent/npm/

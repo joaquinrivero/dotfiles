@@ -231,7 +231,7 @@ f = ['layout floating tiling', 'mode main'] # Toggle between floating and tiling
 backspace = ['close-all-windows-but-current', 'mode main']
 
 [mode.apps.binding]
-alt-t = ['exec-and-forget open -a /Applications/Warp.app', 'mode main']
+alt-t = ['exec-and-forget open -a /Applications/Ghostty.app', 'mode main']
 backspace = ['close-all-windows-but-current', 'mode main']
 
 [workspace-to-monitor-force-assignment]

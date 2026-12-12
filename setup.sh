@@ -9,7 +9,7 @@ OS="$(uname -s)"
 CORE_PACKAGES=(zsh git gh misc zed pi herdr ghostty)
 
 # macOS-only apps
-MAC_PACKAGES=()  # mini-specific: skipping aerospace/warp/cursor/spicetify
+MAC_PACKAGES=()  # mini-specific: skipping aerospace/cursor/spicetify
 
 # Ensure Homebrew is on PATH (Apple Silicon puts it at /opt/homebrew)
 if [[ -x /opt/homebrew/bin/brew ]]; then
@@ -61,7 +61,6 @@ if [[ "$OS" == "Darwin" ]]; then
         "$HOME/.config/aerospace/aerospace.toml"
         "$HOME/.config/spicetify/config-xpui.ini"
         "$HOME/.config/spicetify/Themes/catppuccin"
-        "$HOME/.warp/settings.toml"
         "$HOME/Library/Application Support/Cursor/User/settings.json"
     )
 fi

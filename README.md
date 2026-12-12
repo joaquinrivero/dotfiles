@@ -28,7 +28,6 @@ To configure interactively, run `pi` in this repo and type `/setup`. Pi reads `A
 | `git` | `.config/git/config`, `.gitattributes`, `.config/git/ignore` |
 | `aerospace` | AeroSpace tiling window manager |
 | `zed` | Zed editor settings and Catppuccin theme |
-| `warp` | Warp terminal settings |
 | `cursor` | Cursor editor settings |
 | `gh` | GitHub CLI config |
 | `misc` | `.editorconfig`, `.curlrc`, `.hushlogin` |
