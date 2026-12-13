@@ -94,7 +94,7 @@ keybindings:
           command: >
             pane=$(herdr tab create --label "review-{{.PrNumber}}" --focus | jq -r .result.root_pane.pane_id) &&
             herdr agent start "review-{{.PrNumber}}" --kind pi --pane "$pane"
-            -- "/review-pr {{.PrNumber}} {{.RepoName}}"
+            -- "/skill:pr-review Review PR #{{.PrNumber}} in {{.RepoName}}"
 repoPaths: {}
 theme:
     colors:

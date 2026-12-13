@@ -45,11 +45,11 @@ done
 grep -qxF "$ZSHRC_LINE" "$HOME/.zshrc"
 env -u XDG_CONFIG_HOME git config --global test.key 1
 grep -q 'key = 1' "$HOME/.gitconfig"
-for path in .config/zsh/zshrc .config/git/config .pi/agent/prompts/review-pr.md .config/ghostty/config.ghostty; do
+for path in .config/zsh/zshrc .config/git/config .config/ghostty/config.ghostty; do
     test -L "$HOME/$path"
     test -f "$HOME/$path"
 done
-for path in "${PACKAGES[@]}" setup.sh setup-identity.sh test-colors.sh; do
+for path in "${PACKAGES[@]}" setup setup.sh setup-identity.sh test-colors.sh .pi/agent/settings.json; do
     test ! -e "$HOME/$path"
     test ! -L "$HOME/$path"
 done

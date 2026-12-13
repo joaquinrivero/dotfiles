@@ -1,0 +1,22 @@
+{
+  "lastChangelogVersion": "999.0.0",
+  "packages": [
+    "git:github.com/DietrichGebert/ponytail@v5.2.0",
+    "git:github.com/joaquinrivero/rivero",
+    "npm:pi-mono-figma@0.2.2",
+    "git:github.com/joaquinrivero/pinata-pi-cli",
+    "git:github.com/joaquinrivero/agents"
+  ],
+  "skills": [],
+  "theme": "catppuccin-mocha",
+  "images": {
+    "blockImages": false
+  },
+  "shellCommandPrefix": "export GIT_EDITOR=true GIT_SEQUENCE_EDITOR=true",
+  "defaultThinkingLevel": "high",
+  "extensions": [],
+  "warnings": {
+    "anthropicExtraUsage": false
+  },
+  "tuiMode": "regular"
+}

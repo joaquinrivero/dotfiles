@@ -49,9 +49,7 @@ CONFLICTING_FILES=(
     "$HOME/.config/gh/config.yml"
     "$HOME/.config/zed/settings.json"
     "$HOME/.config/ghostty/config.ghostty"
-    "$HOME/.pi/agent/settings.json"
     "$HOME/.pi/agent/APPEND_SYSTEM.md"
-    "$HOME/.pi/agent/prompts/review-pr.md"
     "$HOME/.pi/agent/themes/catppuccin-mocha.json"
     "$HOME/.config/herdr/config.toml"
 )
@@ -302,18 +300,17 @@ else
     echo "  1) Run the setup script:  ./git/setup-identity.sh"
     echo "  2) Let Pi guide you:  pi"
     echo ""
-    read -rp "Run identity setup now? [y/N] " answer
-    if [[ "$answer" =~ ^[Yy]$ ]]; then
+    if read -rp "Run identity setup now? [y/N] " answer && [[ "$answer" =~ ^[Yy]$ ]]; then
         "$DOTFILES_DIR/git/setup-identity.sh"
     fi
 fi
 
-# Step 7: Agent skills (pi reads them from ~/src/agents)
+# Step 7: Pi settings (base.json, plus adobe.json for the Adobe identity)
 echo ""
 echo "=== Agent Setup ==="
-[ -d "$HOME/src/agents/.git" ] || git clone https://github.com/joaquinrivero/agents.git "$HOME/src/agents"
-if [ ! -f "$HOME/.agentics/credentials" ]; then
-    mkdir -p "$HOME/.agentics" && umask 077
-    printf 'JIRA_URL=\nJIRA_PAT=\nADOBE_WIKI_URL=\nADOBE_WIKI_PAT=\n' > "$HOME/.agentics/credentials"
+PI_PROFILE=$(node "$DOTFILES_DIR/pi/setup/settings.mjs")
+echo "Pi profile: $PI_PROFILE"
+if [[ "$PI_PROFILE" == adobe ]] && [ ! -f "$HOME/.agentics/credentials" ]; then
+    (umask 077; mkdir -p "$HOME/.agentics"; printf 'JIRA_URL=\nJIRA_PAT=\nADOBE_WIKI_URL=\nADOBE_WIKI_PAT=\n' > "$HOME/.agentics/credentials")
     echo "Created ~/.agentics/credentials — fill in the PATs for the wiki/jira skills."
 fi

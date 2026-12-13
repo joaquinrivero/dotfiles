@@ -25,7 +25,7 @@ sketchybar/.config/sketchybar/helper/helper
 install.log
 
 
-# pi agent runtime state (SYSTEM/APPEND_SYSTEM + settings.json stay tracked)
+# Pi agent runtime state (settings templates live in pi/setup/)
 pi/.pi/agent/auth.json
 pi/.pi/agent/models-store.json
 pi/.pi/agent/slicc-adobe-session.json

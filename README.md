@@ -12,6 +12,12 @@ cd ~/dotfiles
 
 `setup.sh` installs Stow via Homebrew, backs up conflicting files to `~/.dotfiles-backup-<timestamp>/`, and symlinks the enabled packages.
 
+To sync a machine after a change lands on `main`, rerun it. Every step skips work already done.
+
+```bash
+git -C ~/dotfiles pull --ff-only && ~/dotfiles/setup.sh
+```
+
 Set up your git identity after stowing:
 
 ```bash
@@ -31,7 +37,7 @@ To configure interactively, run `pi` in this repo and type `/setup`. Pi reads `A
 | `cursor` | Cursor editor settings |
 | `gh` | GitHub CLI config |
 | `misc` | `.editorconfig`, `.curlrc`, `.hushlogin` |
-| `pi` | Pi agent settings, prompt, theme, and review template |
+| `pi` | Pi agent prompt and theme, plus settings templates in `pi/setup/` |
 | `herdr` | herdr config (desktop notifications via the terminal) |
 
 `setup.sh` enables `zsh git gh misc zed pi herdr`. App packages in `MAC_PACKAGES` are optional.
