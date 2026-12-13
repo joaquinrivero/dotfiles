@@ -312,14 +312,6 @@ fi
 echo ""
 echo "=== Agent Setup ==="
 [ -d "$HOME/src/agents/.git" ] || git clone https://github.com/joaquinrivero/agents.git "$HOME/src/agents"
-[ -d "$HOME/src/rivero-pi/.git" ] || git clone https://github.com/joaquinrivero/rivero.git "$HOME/src/rivero-pi"
-[ -d "$HOME/src/adobe-pi/.git" ] || git clone https://github.com/joaquinrivero/adobe-pi.git "$HOME/src/adobe-pi"
-# pi loads local-path packages as-is and never runs npm install for them.
-# Only when node_modules is missing, so an existing dev install is untouched.
-SANDBOX="$HOME/src/adobe-pi/skills/sandbox-run"
-if [ -f "$SANDBOX/package.json" ] && [ ! -d "$SANDBOX/node_modules" ] && command -v npm &>/dev/null; then
-    (cd "$SANDBOX" && npm install --omit=dev --no-audit --no-fund)
-fi
 if [ ! -f "$HOME/.agentics/credentials" ]; then
     mkdir -p "$HOME/.agentics" && umask 077
     printf 'JIRA_URL=\nJIRA_PAT=\nADOBE_WIKI_URL=\nADOBE_WIKI_PAT=\n' > "$HOME/.agentics/credentials"
