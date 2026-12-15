@@ -45,6 +45,4 @@ git-add-enterprise() {
     printf "Added remote 'enterprise' → git@github.com-enterprise:%s/%s.git\n" "$org" "$repo"
 }
 
-# Switch gh CLI context — use before gh commands that need a specific account
-gh-personal() { gh auth switch --user joaquinrivero; }
-gh-adobe()    { gh auth switch --user jrivero_adobe; }
+# gh-adobe is a script in misc/.local/bin: gh as jrivero_adobe from its own config, with no global switch
