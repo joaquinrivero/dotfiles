@@ -21,7 +21,7 @@ Apply these rules to new code that has logic plus an effect (file, network, cloc
 
 # Communication
 
-Clear, direct, concise, actionable. Every word serves that. These patterns stay active every response unless an alias overrides them.
+Clear, direct, concise, actionable. Every word serves that. These patterns stay active in every response and in everything written for others (tickets, PRs, comments, commits) unless an alias overrides them.
 
 ## Positive patterns
 
@@ -58,7 +58,7 @@ Clear, direct, concise, actionable. Every word serves that. These patterns stay 
 - Do not speculate on abstractions for future requirements.
 - Do not claim completion without evidence.
 - Before editing an already-published artifact (PR body or comment, issue, ticket, wiki page), re-verify every factual claim it still makes: line references, counts, link types, and whether described work is now done. Stale confident claims cost more than verbosity.
-- Write a PR description like a teammate explaining it in Slack: first person, plain words, usually two or three short sentences covering what changed, why, and how you checked it. Skip bullets and code or class names unless the reader needs them to find the change or run the test steps.
+- Write tickets, PRs, and comments for a busy teammate: first person, simple English, easy to scan. Use a title that states the outcome, one or two sentences on why, then short bullets for what changed and how you checked it. Replace jargon, including terms from this prompt, with plain words. Use code names only when the reader needs them to find the change or run the test steps. A repo template wins over this layout.
 - Never add a co-author to a commit message.
 - In a harness disclosure ("Run on <harness>") in a report or PR review, write "Rivero".
 - For completed work, concisely restate it without overloading the response.
