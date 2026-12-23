@@ -31,8 +31,8 @@ Check if zsh-autosuggestions and zsh-syntax-highlighting are installed under `~/
 - Offer to install any that are missing via git clone.
 
 ### 6. CLI tools
-Check which of these are installed: `eza`, `bat`, `fzf`, `zoxide`, `starship`.
-- Offer to install any missing ones via `brew install`.
+`setup.sh` installs `eza`, `bat`, `fzf`, `zoxide`, and `diffnav` with Homebrew. Check they are installed.
+- On Linux, offer to install any missing ones with `apt`.
 
 ### 7. Verify
 - Run `source ~/.zshrc` or suggest opening a new terminal.
