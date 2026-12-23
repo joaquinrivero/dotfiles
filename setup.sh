@@ -305,7 +305,7 @@ else
     fi
 fi
 
-# Step 7: Pi settings (base.json, plus adobe.json for the Adobe identity)
+# Step 7: Pi settings (base.json, plus adobe.json on Adobe-managed Macs)
 echo ""
 echo "=== Agent Setup ==="
 PI_PROFILE=$(node "$DOTFILES_DIR/pi/setup/settings.mjs")

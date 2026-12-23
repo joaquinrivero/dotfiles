@@ -44,16 +44,10 @@ function composeSettings(base, adobe, current, useAdobe, legacy, remotes) {
   };
 }
 
-function usesAdobe(home) {
-  const identities = [
-    ['--global', '--includes'],
-    ['--file', join(home, '.gitconfig.d/adobe.inc')],
-    ['--file', join(home, '.gitconfig.d/corp.inc')],
-  ];
-  return identities.some(args => {
-    const result = spawnSync('git', ['config', ...args, '--get', 'user.email'], { encoding: 'utf8' });
-    return result.status === 0 && result.stdout.trim() === 'jrivero@adobe.com';
-  });
+// Adobe laptops are enrolled in device management. Personal Macs, which may still hold the Adobe Git identity, are not.
+function usesAdobe() {
+  const result = spawnSync('profiles', ['status', '-type', 'enrollment'], { encoding: 'utf8' });
+  return result.status === 0 && /^MDM enrollment: Yes/m.test(result.stdout);
 }
 
 // Origin URL of each local package, null when the path is gone.
@@ -91,7 +85,7 @@ function writeSettings(dir, path, settings) {
 const home = homedir();
 const dir = process.env.PI_CODING_AGENT_DIR || join(home, '.pi/agent');
 const path = join(dir, 'settings.json');
-const useAdobe = usesAdobe(home);
+const useAdobe = usesAdobe();
 const current = readSettings(path);
 const base = readSettings(new URL('./base.json', import.meta.url));
 const adobe = readSettings(new URL('./adobe.json', import.meta.url));
