@@ -1,5 +1,6 @@
 {
   "packages": [
+    "git:github.com/joaquinrivero/pinata-pi-cli",
     "git:github.com/joaquinrivero/slicc-adobe",
     "git:github.com/joaquinrivero/aem",
     "git:github.com/joaquinrivero/adobe-pi"

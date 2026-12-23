@@ -4,7 +4,6 @@
     "git:github.com/DietrichGebert/ponytail@v5.2.0",
     "git:github.com/joaquinrivero/rivero",
     "npm:pi-mono-figma@0.2.2",
-    "git:github.com/joaquinrivero/pinata-pi-cli",
     "git:github.com/joaquinrivero/agents"
   ],
   "skills": [],
